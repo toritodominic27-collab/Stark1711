@@ -1,0 +1,14 @@
+
+{
+  "users": [],
+  "system": {
+    "initialized": true,
+    "version": "1.0.0",
+    "lastUpdate": "2024-01-01T00:00:00.000Z"
+  },
+  "stats": {
+    "totalUsers": 0,
+    "totalRegistrations": 0,
+    "totalLogins": 0
+  }
+}

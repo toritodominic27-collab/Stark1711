@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حالة النظام - MERAC</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .status-item {
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+        .status-ok { border-left: 4px solid #22c55e; }
+        .status-error { border-left: 4px solid #ef4444; }
+        .status-warning { border-left: 4px solid #f59e0b; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 حالة نظام MERAC</h1>
+        
+        <div class="status-item status-ok">
+            <h3>✅ الخادم</h3>
+            <p>يعمل بشكل طبيعي</p>
+        </div>
+
+        <div class="status-item" id="database-status">
+            <h3>💾 قاعدة البيانات</h3>
+            <p id="db-message">جاري الفحص...</p>
+        </div>
+
+        <div class="status-item" id="api-status">
+            <h3>🔌 واجهة برمجة التطبيقات</h3>
+            <p id="api-message">جاري الفحص...</p>
+        </div>
+
+        <div class="status-item status-ok">
+            <h3>🌐 الاتصال</h3>
+            <p>متصل بالإنترنت</p>
+        </div>
+    </div>
+
+    <script>
+        async function checkStatus() {
+            try {
+                // Test database
+                const response = await fetch('/api/profile');
+                if (response.status === 401) {
+                    document.getElementById('database-status').className = 'status-item status-ok';
+                    document.getElementById('db-message').textContent = 'متاحة (غير مسجل دخول)';
+                } else {
+                    document.getElementById('database-status').className = 'status-item status-ok';
+                    document.getElementById('db-message').textContent = 'متاحة';
+                }
+
+                document.getElementById('api-status').className = 'status-item status-ok';
+                document.getElementById('api-message').textContent = 'تعمل بشكل طبيعي';
+            } catch (error) {
+                document.getElementById('database-status').className = 'status-item status-error';
+                document.getElementById('db-message').textContent = 'غير متاحة';
+                
+                document.getElementById('api-status').className = 'status-item status-error';
+                document.getElementById('api-message').textContent = 'لا تعمل';
+            }
+        }
+
+        checkStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب جديد - MERAC</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --border: #222222;
+      --text: #ffffff;
+      --muted: #888888;
+      --accent: #3b82f6;
+      --success: #22c55e;
+      --error: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      margin-bottom: 20px;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--accent);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-input::placeholder {
+      color: var(--muted);
+    }
+
+    .form-select {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .security-section {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .security-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--warning);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: #2563eb;
+      transform: translateY(-1px);
+    }
+
+    .btn:disabled {
+      background: var(--muted);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .login-link {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--muted);
+    }
+
+    .login-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .alert.success {
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--success);
+    }
+
+    .alert.error {
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--error);
+    }
+
+    .loading {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid currentColor;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 15px;
+      }
+      
+      .form-card {
+        padding: 20px;
+      }
+      
+      .logo {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">MERAC</div>
+      <div class="subtitle">منصة الاستثمار والتداول الرقمي</div>
+    </div>
+
+    <div class="form-card">
+      <h2 class="form-title">إنشاء حساب جديد</h2>
+      
+      <div id="alert" class="alert"></div>
+
+      <form id="signupForm">
+        <div class="form-group">
+          <label class="form-label" for="fullName">الاسم الكامل</label>
+          <input type="text" id="fullName" name="fullName" class="form-input" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" class="form-input" placeholder="أدخل بريدك الإلكتروني" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="phone">رقم الهاتف</label>
+          <input type="tel" id="phone" name="phone" class="form-input" placeholder="أدخل رقم هاتفك" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="country">الدولة</label>
+          <select id="country" name="country" class="form-select" required>
+            <option value="">اختر دولتك</option>
+            <option value="saudi-arabia">المملكة العربية السعودية</option>
+            <option value="uae">الإمارات العربية المتحدة</option>
+            <option value="kuwait">الكويت</option>
+            <option value="qatar">قطر</option>
+            <option value="bahrain">البحرين</option>
+            <option value="oman">عمان</option>
+            <option value="egypt">مصر</option>
+            <option value="jordan">الأردن</option>
+            <option value="lebanon">لبنان</option>
+            <option value="syria">سوريا</option>
+            <option value="iraq">العراق</option>
+            <option value="palestine">فلسطين</option>
+            <option value="tunisia">تونس</option>
+            <option value="algeria">الجزائر</option>
+            <option value="morocco">المغرب</option>
+            <option value="libya">ليبيا</option>
+            <option value="sudan">السودان</option>
+            <option value="yemen">اليمن</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">كلمة المرور</label>
+          <input type="password" id="password" name="password" class="form-input" placeholder="أدخل كلمة مرور قوية" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="confirmPassword">تأكيد كلمة المرور</label>
+          <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="أعد إدخال كلمة المرور" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="referralCode">كود الإحالة (اختياري)</label>
+          <input type="text" id="referralCode" name="referralCode" class="form-input" placeholder="أدخل كود الإحالة إن وجد">
+        </div>
+
+        <div class="security-section">
+          <div class="security-title">
+            🛡️ أسئلة الأمان
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="security1">ما هو اسم صديقك المفضل؟</label>
+            <input type="text" id="security1" name="security1" class="form-input" placeholder="أدخل إجابتك" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="security2">ما هو أول نوع سيارة اشتريتها؟</label>
+            <input type="text" id="security2" name="security2" class="form-input" placeholder="أدخل إجابتك" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="security3">ما هو حيوانك المفضل؟</label>
+            <input type="text" id="security3" name="security3" class="form-input" placeholder="أدخل إجابتك" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn" id="submitBtn">
+          <span id="btnText">إنشاء الحساب</span>
+          <div class="loading" id="loading"></div>
+        </button>
+      </form>
+    </div>
+
+    <div class="login-link">
+      لديك حساب بالفعل؟ <a href="#" onclick="navigateToLogin()">تسجيل الدخول</a>
+    </div>
+  </div>
+
+  <script>
+    // Navigation functions
+    function navigateToLogin() {
+      window.location.href = 'index.html';
+    }
+
+    function navigateToDashboard() {
+      window.location.href = 'home.html';
+    }
+
+    // Show alert function
+    function showAlert(message, type = 'error') {
+      const alert = document.getElementById('alert');
+      alert.textContent = message;
+      alert.className = `alert ${type}`;
+      alert.style.display = 'block';
+      
+      setTimeout(() => {
+        alert.style.display = 'none';
+      }, 5000);
+    }
+
+    // Form submission
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const submitBtn = document.getElementById('submitBtn');
+      const btnText = document.getElementById('btnText');
+      const loading = document.getElementById('loading');
+      
+      // Get form data manually to ensure values are captured
+      const fullName = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const country = document.getElementById('country').value;
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      const referralCode = document.getElementById('referralCode').value.trim();
+      const security1 = document.getElementById('security1').value.trim();
+      const security2 = document.getElementById('security2').value.trim();
+      const security3 = document.getElementById('security3').value.trim();
+
+      console.log('Form data:', {
+        fullName,
+        email, 
+        phone,
+        country,
+        password: password ? '[PRESENT]' : '[MISSING]',
+        confirmPassword: confirmPassword ? '[PRESENT]' : '[MISSING]',
+        security1,
+        security2, 
+        security3
+      });
+
+      // Client-side validation
+      if (!fullName) {
+        showAlert('الاسم الكامل مطلوب', 'error');
+        return;
+      }
+
+      if (!email) {
+        showAlert('البريد الإلكتروني مطلوب', 'error');
+        return;
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showAlert('البريد الإلكتروني غير صالح', 'error');
+        return;
+      }
+
+      if (!phone) {
+        showAlert('رقم الهاتف مطلوب', 'error');
+        return;
+      }
+
+      // Phone validation (basic)
+      if (phone.length < 8) {
+        showAlert('رقم الهاتف يجب أن يكون 8 أرقام على الأقل', 'error');
+        return;
+      }
+
+      if (!country) {
+        showAlert('الدولة مطلوبة', 'error');
+        return;
+      }
+
+      if (!password) {
+        showAlert('كلمة المرور مطلوبة', 'error');
+        return;
+      }
+
+      if (!confirmPassword) {
+        showAlert('تأكيد كلمة المرور مطلوب', 'error');
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showAlert('كلمات المرور غير متطابقة', 'error');
+        return;
+      }
+
+      if (password.length < 6) {
+        showAlert('كلمة المرور يجب أن تكون 6 أحرف على الأقل', 'error');
+        return;
+      }
+
+      if (!security1 || !security2 || !security3) {
+        showAlert('يجب الإجابة على جميع أسئلة الأمان', 'error');
+        return;
+      }
+
+      // Prepare data for submission
+      const data = {
+        fullName,
+        email,
+        phone,
+        country,
+        password,
+        confirmPassword,
+        referralCode,
+        securityAnswers: [security1, security2, security3]
+      };
+
+      console.log('Sending data to server:', data);
+
+      // Show loading
+      submitBtn.disabled = true;
+      btnText.style.display = 'none';
+      loading.style.display = 'block';
+
+      try {
+        const response = await fetch('/api/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(data)
+        });
+
+        console.log('Response status:', response.status);
+        const result = await response.json();
+        console.log('Response data:', result);
+
+        if (result.success) {
+          showAlert(result.message, 'success');
+          setTimeout(() => {
+            navigateToLogin();
+          }, 2000);
+        } else {
+          showAlert(result.message, 'error');
+        }
+      } catch (error) {
+        console.error('Registration error:', error);
+        showAlert('حدث خطأ في الاتصال بالخادم', 'error');
+      } finally {
+        // Hide loading
+        submitBtn.disabled = false;
+        btnText.style.display = 'block';
+        loading.style.display = 'none';
+      }
+    });
+
+    // Initialize Lucide icons
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

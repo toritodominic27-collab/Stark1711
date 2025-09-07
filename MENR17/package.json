@@ -1,0 +1,30 @@
+
+{
+  "name": "merac-trading-system",
+  "version": "1.0.0",
+  "description": "MERAC Trading and Investment Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5",
+    "bcrypt": "^5.1.1",
+    "express-session": "^1.18.2",
+    "socket.io": "^4.8.1",
+    "dotenv": "^16.6.1"
+  },
+  "keywords": [
+    "trading",
+    "investment",
+    "blockchain",
+    "tron"
+  ],
+  "author": "MERAC Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
